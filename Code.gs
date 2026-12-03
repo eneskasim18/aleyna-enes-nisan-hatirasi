@@ -22,10 +22,6 @@ function doGet() {
 // Run once manually in the Apps Script editor, not callable from the browser.
 function setup_() {
   const p = PropertiesService.getScriptProperties();
-  const pin = p.getProperty('EVENT_CODE');
-  if (!pin || !/^[A-Za-z0-9]{6,32}$/.test(pin)) {
-    throw new Error('Script Properties: önce EVENT_CODE için 6-32 harf/rakam belirleyin.');
-  }
   if (!p.getProperty('SIGNING_SECRET')) p.setProperty('SIGNING_SECRET', Utilities.getUuid() + Utilities.getUuid());
   if (!p.getProperty('FOLDER_ID')) {
     const folder = json_(request_(API+'/files?fields=id,name','post',
@@ -40,16 +36,14 @@ function setup_() {
 function getSettings() {
   const p = PropertiesService.getScriptProperties();
   const gallery = p.getProperty('GALLERY_URL') || '';
-  return {max:MAX,chunk:CHUNK,ready:!!(p.getProperty('FOLDER_ID') && p.getProperty('SIGNING_SECRET') && p.getProperty('EVENT_CODE')),
+  return {max:MAX,chunk:CHUNK,ready:!!(p.getProperty('FOLDER_ID') && p.getProperty('SIGNING_SECRET')),
     gallery:/^https:\/\/drive\.google\.com\/drive\/folders\/[A-Za-z0-9_-]+(?:\?[^ ]*)?$/.test(gallery)?gallery:''};
 }
 
-function startUpload(meta, code) {
+function startUpload(meta) {
   const p = PropertiesService.getScriptProperties();
   const folder = p.getProperty('FOLDER_ID');
-  const eventCode = p.getProperty('EVENT_CODE');
-  if (!folder || !eventCode || !p.getProperty('SIGNING_SECRET')) throw new Error('Albüm henüz kurulmadı.');
-  if (typeof code !== 'string' || code !== eventCode) throw new Error('Etkinlik kodu yanlış.');
+  if (!folder || !p.getProperty('SIGNING_SECRET')) throw new Error('Albüm henüz kurulmadı.');
   if (!meta || typeof meta.name !== 'string' || !Number.isSafeInteger(meta.size) ||
       meta.size < 1 || meta.size > MAX) throw new Error('Geçersiz dosya boyutu (en fazla 1 GiB).');
   const ext = meta.name.split('.').pop().toLowerCase();

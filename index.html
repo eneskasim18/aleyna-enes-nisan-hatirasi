@@ -9,7 +9,6 @@
 *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif;padding:24px 14px;min-height:100vh;display:grid;place-items:center}
 main{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px #5d544d0b;width:min(100%,440px);padding:28px 22px;text-align:center}
 h1{font:400 clamp(28px,7vw,36px)/1.15 Georgia,serif;color:var(--accent);margin:8px 0}h2{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin:8px 0 16px}p{margin:12px 0}.ornament{color:var(--accent);font-size:25px}.divider{width:42px;height:1px;background:#d4c3ad;margin:18px auto}
-label.code{display:block;text-align:left;margin-top:22px;font-size:13px}input[type=password]{width:100%;border:1px solid #d4c3ad;border-radius:5px;padding:12px;font:inherit;margin-top:5px}
 .pick,button,.gallery{display:block;width:100%;padding:14px 12px;border-radius:5px;font:600 14px system-ui,sans-serif;cursor:pointer;margin-top:12px;text-decoration:none}
 .pick{background:#fffdfb;border:1px dashed #ac967c;color:var(--ink)}button{border:1px solid var(--accent);background:var(--accent);color:white}button:disabled,.pick[aria-disabled=true]{opacity:.5;cursor:not-allowed}button.secondary,.gallery{color:var(--ink);background:white;border:1px solid #d4c3ad}
 #files{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.pick:focus-within,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #735b41;outline-offset:3px}
@@ -24,9 +23,6 @@ progress{width:100%;height:14px;accent-color:#8d775f}#queue{text-align:left;list
 <h2>Mutluluğumuzu paylaşın</h2>
 <div class="divider"></div>
 <p>Nişanımızda çektiğiniz fotoğraf ve videoları bizimle paylaşarak bu güzel günü ölümsüzleştirmemize yardımcı olun.</p>
-<label class="code" for="code">Etkinlik kodu
-<input id="code" type="password" autocomplete="off" maxlength="32" placeholder="Nişan etkinlik kodu">
-</label>
 <label class="pick" id="pick">Fotoğraf veya video seç
 <input id="files" type="file" accept="image/*,video/*,.heic,.heif,.mov,.m4v,.mkv,.dng" multiple>
 </label>
@@ -43,7 +39,7 @@ progress{width:100%;height:14px;accent-color:#8d775f}#queue{text-align:left;list
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const files=$('files'), send=$('send'), retry=$('retry'), clear=$('clear'), code=$('code'), summary=$('summary');
+const files=$('files'), send=$('send'), retry=$('retry'), clear=$('clear'), summary=$('summary');
 const supported=new Set('jpg jpeg png webp heic heif gif avif dng tif tiff mp4 mov m4v webm 3gp 3g2 avi mkv mpg mpeg'.split(' '));
 let jobs=[],busy=false,ready=false,chunkSize=4*1024*1024,maxSize=1024*1024*1024;
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
@@ -68,7 +64,7 @@ function render(){
   $('progress').value=percentage;$('percent').textContent=percentage+'%';$('progressWrap').hidden=!jobs.length;
   send.disabled=!ready||busy||!jobs.some(j=>j.state==='pending');
   retry.hidden=busy||!jobs.some(j=>j.state==='failed');retry.disabled=!ready;
-  clear.hidden=busy||!jobs.length;files.disabled=busy||!ready;code.disabled=busy;
+  clear.hidden=busy||!jobs.length;files.disabled=busy||!ready;
   $('pick').setAttribute('aria-disabled',String(files.disabled));
 }
 files.addEventListener('change',()=>{
@@ -121,7 +117,7 @@ async function upload(j){
   }
   while(j.state!=='done'){
     if(!j.token){
-      const start=await rpc('startUpload',{name:j.file.name,size:j.file.size},code.value.trim());
+      const start=await rpc('startUpload',{name:j.file.name,size:j.file.size});
       if(!start||!start.token)throw new Error('Yükleme oturumu açılamadı.');
       j.token=start.token;j.offset=0;
     }
@@ -148,7 +144,6 @@ async function upload(j){
 }
 async function run(states){
   if(busy||!ready)return;
-  if(!code.value.trim()){message('Lütfen etkinlik kodunu girin.',true);code.focus();return;}
   busy=true;render();
   try{
     for(const j of jobs.filter(j=>states.includes(j.state))){
