@@ -1,272 +1,177 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aleyna & Enes | Anılarımız</title>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet">
-    <style>
-        body {
-            background-color: #fcf9f5;
-            color: #5d544d;
-            font-family: 'Montserrat', sans-serif;
-            display: flex; justify-content: center; align-items: center;
-            min-height: 100vh; margin: 0;
-            padding: 20px; box-sizing: border-box;
-        }
-        .card {
-            background: white;
-            padding: 20px;
-            border-radius: 4px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.03);
-            text-align: center;
-            max-width: 400px; width: 100%;
-            border: 1px solid #eee5da;
-            transition: all 0.3s ease;
-        }
-        h1 { font-family: 'Playfair Display', serif; font-weight: 400; font-size: 2rem; margin-bottom: 5px; color: #8d775f; }
-        h2 { font-size: 1rem; font-weight: 300; letter-spacing: 2px; text-transform: uppercase; color: #b0a8a0; margin-top: 0; margin-bottom: 15px; }
-        .divider {
-            width: 40px; height: 1px; background: #d4c3ad;
-            margin: 5px auto;
-        }
-        p { font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; color: #8a7e74; }
-        
-        .couple-photo {
-            width: 200px; height: auto; 
-            margin: 15px auto 2px auto;
-            background-color: white;
-        }
-        
-        .btn {
-            background: #8d775f; color: white; border: none;
-            padding: 12px 25px; margin-top: 20px; cursor: pointer;
-            font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
-            width: 100%; transition: 0.3s; border-radius: 4px;
-        }
-        .btn:disabled { background: #ccc; cursor: not-allowed; }
-        .btn-outline {
-            background: transparent; border: 1px solid #8d775f; color: #8d775f;
-            margin-bottom: 20px;
-        }
-        .btn-outline:hover { background: #fdfaf5; }
-
-        .upload-area {
-            border: 1px dashed #d4c3ad; padding: 30px;
-            cursor: pointer; transition: 0.3s; background: #fffdfb;
-            margin-top: 10px;
-        }
-        .upload-area:hover { background: #fdfaf5; border-color: #8d775f; }
-        #fileInput { display: none; }
-        
-        /* İLERLEME ÇUBUĞU */
-        .progress-container {
-            width: 100%; background-color: #e0e0e0; border-radius: 10px;
-            margin-top: 15px; display: none; overflow: hidden;
-        }
-        .progress-bar {
-            width: 0%; height: 20px; background-color: #8d775f;
-            text-align: center; line-height: 20px; color: white;
-            font-size: 0.7rem; transition: width 0.3s ease-in-out;
-        }
-        #status { margin-top: 10px; font-size: 0.8rem; min-height: 20px; color: #8a7e74;}
-
-        /* GALERİ VE MODAL */
-        #gallerySection { display: none; }
-        .gallery-grid {
-            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-            margin-top: 20px; max-height: 400px; overflow-y: auto;
-        }
-        .gallery-item {
-            width: 100%; height: 150px; object-fit: cover;
-            border-radius: 4px; border: 1px solid #eee; cursor: pointer;
-        }
-        .modal {
-            display: none; position: fixed; z-index: 1000; left: 0; top: 0;
-            width: 100%; height: 100%; background-color: rgba(0,0,0,0.9);
-            justify-content: center; align-items: center;
-        }
-        .modal-content {
-            max-width: 90%; max-height: 90%; border-radius: 4px;
-            animation: zoomIn 0.3s;
-        }
-        .close {
-            position: absolute; top: 20px; right: 30px; color: #f1f1f1;
-            font-size: 40px; font-weight: bold; cursor: pointer;
-        }
-        @keyframes zoomIn { from {transform:scale(0.8); opacity:0} to {transform:scale(1); opacity:1} }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Süleyman &amp; Beyza | Nişan Hatırası</title>
+<style>
+:root{color-scheme:light;--ink:#5d544d;--accent:#8d775f;--line:#eee5da;--paper:#fcf9f5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,sans-serif;padding:24px 14px;min-height:100vh;display:grid;place-items:center}
+main{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 30px #5d544d0b;width:min(100%,440px);padding:28px 22px;text-align:center}
+h1{font:400 clamp(28px,7vw,36px)/1.15 Georgia,serif;color:var(--accent);margin:8px 0}h2{font-size:12px;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin:8px 0 16px}p{margin:12px 0}.ornament{color:var(--accent);font-size:25px}.divider{width:42px;height:1px;background:#d4c3ad;margin:18px auto}
+label.code{display:block;text-align:left;margin-top:22px;font-size:13px}input[type=password]{width:100%;border:1px solid #d4c3ad;border-radius:5px;padding:12px;font:inherit;margin-top:5px}
+.pick,button,.gallery{display:block;width:100%;padding:14px 12px;border-radius:5px;font:600 14px system-ui,sans-serif;cursor:pointer;margin-top:12px;text-decoration:none}
+.pick{background:#fffdfb;border:1px dashed #ac967c;color:var(--ink)}button{border:1px solid var(--accent);background:var(--accent);color:white}button:disabled,.pick[aria-disabled=true]{opacity:.5;cursor:not-allowed}button.secondary,.gallery{color:var(--ink);background:white;border:1px solid #d4c3ad}
+#files{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}.pick:focus-within,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid #735b41;outline-offset:3px}
+progress{width:100%;height:14px;accent-color:#8d775f}#queue{text-align:left;list-style:none;padding:0;max-height:280px;overflow:auto}
+#queue li{padding:9px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere;font-size:13px}#queue small{display:block;color:#706459}.ok{color:#27643c}.error{color:#a12626}#summary{min-height:24px;font-size:14px}.note{font-size:12px;color:#706459}[hidden]{display:none!important}
+</style>
 </head>
 <body>
-
-<div class="card" id="uploadSection">
-    <h1>ALEYNA & ENES</h1>
-    <h2>Mutluluğumuzu Paylaşın</h2>
-    <div class="divider"></div>
-    
-    <img src="alenes.png" alt="Aleyna & Enes" class="couple-photo">
-    
-    <p>Nişanımızda çektiğiniz en güzel kareleri bizimle paylaşarak bu günü ölümsüzleştirmemize yardımcı olun.</p>
-    
-    <div class="upload-area" onclick="document.getElementById('fileInput').click()">
-        <span id="fileName">Fotoğraf veya Video Seç</span>
-        <input type="file" id="fileInput" accept="image/*,video/*" multiple>
-    </div>
-
-    <div class="progress-container" id="progressContainer">
-        <div class="progress-bar" id="progressBar">0%</div>
-    </div>
-
-    <button id="uploadBtn" class="btn">YÜKLE</button>
-    <div id="status"></div>
-    <button class="btn btn-outline" onclick="showGallery()">📸 Yüklenenleri Gör</button>
-</div>
-
-<div class="card" id="gallerySection">
-    <h1>ALBÜMÜMÜZ</h1>
-    <div class="divider"></div>
-    <button class="btn btn-outline" style="margin-bottom: 10px;" onclick="showUpload()">⬅ Geri Dön</button>
-    <div id="galleryContainer" class="gallery-grid"></div>
-    <div id="galleryStatus" class="loading-gallery">Fotoğraflar getiriliyor...</div>
-</div>
-
-<div id="imageModal" class="modal">
-    <span class="close" onclick="closeModal()">&times;</span>
-    <img class="modal-content" id="modalImg">
-</div>
-
+<main>
+<div class="ornament" aria-hidden="true">♡</div>
+<h1>Süleyman &amp; Beyza</h1>
+<h2>Mutluluğumuzu paylaşın</h2>
+<div class="divider"></div>
+<p>Nişanımızda çektiğiniz fotoğraf ve videoları bizimle paylaşarak bu güzel günü ölümsüzleştirmemize yardımcı olun.</p>
+<label class="code" for="code">Etkinlik kodu
+<input id="code" type="password" autocomplete="off" maxlength="32" placeholder="Nişan etkinlik kodu">
+</label>
+<label class="pick" id="pick">Fotoğraf veya video seç
+<input id="files" type="file" accept="image/*,video/*,.heic,.heif,.mov,.m4v,.mkv,.dng" multiple>
+</label>
+<p class="note">Birden fazla dosya seçebilirsiniz. Orijinal kalite korunur. Dosya başına en fazla 1 GB (1 GiB).</p>
+<ul id="queue" aria-label="Seçilen dosyalar"></ul>
+<div id="progressWrap" hidden><progress id="progress" max="100" value="0" aria-label="Doğrulanmış yükleme ilerlemesi"></progress><div id="percent">0%</div></div>
+<button id="send" disabled>YÜKLE</button>
+<button id="retry" class="secondary" hidden>Başarısız dosyaları tekrar dene</button>
+<button id="clear" class="secondary" hidden>Listeyi temizle</button>
+<p id="summary" role="status" aria-live="polite">Albüm hazırlanıyor...</p>
+<p class="note">Yükleme bitene kadar bu sayfayı açık tutun. Mobil internet yerine mümkünse Wi-Fi kullanın. Fotoğraf ve videolar etkinlik sahibine iletilir.</p>
+<a class="gallery" id="gallery" target="_blank" rel="noopener noreferrer" hidden>Albümü görüntüle</a>
+</main>
 <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyTmff02Ttkmmn_r0Hz06nCf5z_aATgnWlniPkc4E_OqEvOTDu2ciG9p0xRldYs_ulHOQ/exec";
-    
-    const uploadSection = document.getElementById('uploadSection');
-    const gallerySection = document.getElementById('gallerySection');
-    const galleryContainer = document.getElementById('galleryContainer');
-    const galleryStatus = document.getElementById('galleryStatus');
-    const modal = document.getElementById("imageModal");
-    const modalImg = document.getElementById("modalImg");
-    const progressContainer = document.getElementById('progressContainer');
-    const progressBar = document.getElementById('progressBar');
-    const fileInput = document.getElementById('fileInput');
-    const uploadBtn = document.getElementById('uploadBtn');
-    const status = document.getElementById('status');
-
-    function showGallery() { uploadSection.style.display = 'none'; gallerySection.style.display = 'block'; loadPhotos(); }
-    function showUpload() { gallerySection.style.display = 'none'; uploadSection.style.display = 'block'; }
-    function openModal(src) { modal.style.display = "flex"; modalImg.src = src; }
-    function closeModal() { modal.style.display = "none"; modalImg.src = ""; }
-    window.onclick = function(event) { if (event.target == modal) closeModal(); }
-
-    async function loadPhotos() {
-        galleryContainer.innerHTML = "";
-        galleryStatus.style.display = 'block';
-        galleryStatus.innerText = "Fotoğraflar yükleniyor...";
-        try {
-            const response = await fetch(SCRIPT_URL);
-            const photos = await response.json();
-            galleryStatus.style.display = 'none';
-            if (photos.length === 0) {
-                galleryStatus.innerText = "Henüz fotoğraf yüklenmemiş.";
-                galleryStatus.style.display = 'block'; return;
-            }
-            photos.forEach(photo => {
-                const img = document.createElement('img');
-                img.src = photo.url; img.className = 'gallery-item'; img.loading = "lazy";
-                img.onclick = () => openModal(photo.url); galleryContainer.appendChild(img);
-            });
-        } catch (error) { galleryStatus.innerText = "Bağlantı hatası oluştu."; }
+'use strict';
+const $=id=>document.getElementById(id);
+const files=$('files'), send=$('send'), retry=$('retry'), clear=$('clear'), code=$('code'), summary=$('summary');
+const supported=new Set('jpg jpeg png webp heic heif gif avif dng tif tiff mp4 mov m4v webm 3gp 3g2 avi mkv mpg mpeg'.split(' '));
+let jobs=[],busy=false,ready=false,chunkSize=4*1024*1024,maxSize=1024*1024*1024;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function rpc(method,...args){
+  return new Promise((resolve,reject)=>{
+    if(typeof google==='undefined'||!google.script||!google.script.run){reject(new Error('Bu sayfayı Google Apps Script web uygulaması adresinden açın.'));return;}
+    google.script.run.withSuccessHandler(resolve).withFailureHandler(e=>reject(new Error(e&&e.message?e.message:'Bağlantı hatası')))[method](...args);
+  });
+}
+function message(text,error=false){summary.textContent=text;summary.className=error?'error':'';}
+function render(){
+  $('queue').replaceChildren();
+  let total=0,received=0;
+  for(const j of jobs){
+    const li=document.createElement('li'), title=document.createElement('strong'), detail=document.createElement('small');
+    title.textContent=j.file.name;detail.textContent=j.label;detail.className=j.state==='done'?'ok':j.state==='failed'||j.state==='invalid'?'error':'';
+    li.append(title,detail);$('queue').append(li);
+    if(j.state!=='invalid'){total+=j.file.size;received+=j.offset;}
+  }
+  const done=jobs.filter(j=>j.state==='done').length, valid=jobs.filter(j=>j.state!=='invalid').length;
+  const percentage=total?Math.min(done===valid?100:99,Math.floor(100*received/total)):0;
+  $('progress').value=percentage;$('percent').textContent=percentage+'%';$('progressWrap').hidden=!jobs.length;
+  send.disabled=!ready||busy||!jobs.some(j=>j.state==='pending');
+  retry.hidden=busy||!jobs.some(j=>j.state==='failed');retry.disabled=!ready;
+  clear.hidden=busy||!jobs.length;files.disabled=busy||!ready;code.disabled=busy;
+  $('pick').setAttribute('aria-disabled',String(files.disabled));
+}
+files.addEventListener('change',()=>{
+  if(busy)return;
+  for(const file of files.files){
+    if(jobs.some(j=>j.file.name===file.name&&j.file.size===file.size&&j.file.lastModified===file.lastModified))continue;
+    const ext=file.name.split('.').pop().toLowerCase();
+    const invalid=!file.size?'Boş dosya':file.size>maxSize?'Dosya 1 GiB sınırını aşıyor':!supported.has(ext)?'Desteklenmeyen dosya türü':'';
+    jobs.push({file,offset:0,token:null,state:invalid?'invalid':'pending',label:invalid||'Yüklemeye hazır'});
+  }
+  files.value='';message('Dosyalar seçildi. Yükle düğmesine dokunun.');render();
+});
+clear.addEventListener('click',()=>{
+  if(busy)return;
+  if(jobs.some(j=>j.state==='failed'||j.state==='pending')&&!confirm('Yüklenmemiş dosyalar listeden çıkarılsın mı?'))return;
+  jobs=[];files.value='';message('Yeni dosya seçebilirsiniz.');render();
+});
+function toBase64(blob){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(String(reader.result).split(',')[1]);
+    reader.onerror=()=>reject(new Error('Dosya okunamadı.'));
+    reader.onabort=()=>reject(new Error('Dosya okuma durduruldu.'));
+    reader.readAsDataURL(blob);
+  });
+}
+async function statusWithRetry(j){
+  let err;
+  for(let attempt=0;attempt<5;attempt++){
+    try{return await rpc('uploadStatus',j.token);}
+    catch(e){err=e;if(attempt<4)await wait(1000*Math.pow(2,attempt));}
+  }
+  throw err;
+}
+function apply(j,r){
+  if(!r||!Number.isSafeInteger(r.offset)||r.offset<0||r.offset>j.file.size)throw new Error('Sunucu yanıtı doğrulanamadı.');
+  if(r.expired){j.token=null;j.offset=0;return 'expired';}
+  if(r.done){
+    if(r.offset!==j.file.size||!r.id)throw new Error('Dosya tamamlanması doğrulanamadı.');
+    j.offset=r.offset;j.state='done';j.label='Drive kaydı doğrulandı';render();return 'done';
+  }
+  if(r.offset===j.file.size)throw new Error('Drive son onayı eksik.');
+  j.offset=r.offset;j.label=Math.floor(100*j.offset/j.file.size)+'% aktarıldı';render();return 'continue';
+}
+async function upload(j){
+  let failures=0,restarts=0;
+  if(j.token){
+    const state=apply(j,await statusWithRetry(j));
+    if(state==='done')return;
+  }
+  while(j.state!=='done'){
+    if(!j.token){
+      const start=await rpc('startUpload',{name:j.file.name,size:j.file.size},code.value.trim());
+      if(!start||!start.token)throw new Error('Yükleme oturumu açılamadı.');
+      j.token=start.token;j.offset=0;
     }
-
-    fileInput.onchange = () => {
-        const files = fileInput.files;
-        if (files.length > 0) document.getElementById('fileName').innerText = files.length + " dosya seçildi";
-    };
-
-    uploadBtn.onclick = async () => {
-        if (fileInput.files.length === 0) return alert("Lütfen önce fotoğraf seçin");
-        
-        const totalFiles = fileInput.files.length;
-        uploadBtn.disabled = true;
-        progressContainer.style.display = "block";
-        progressBar.style.width = "0%";
-        progressBar.innerText = "0%";
-        
-        for (let i = 0; i < totalFiles; i++) {
-            const file = fileInput.files[i];
-            
-            const simulation = simulateProgressBar(i, totalFiles);
-            
-            try {
-                // YAZIYI GÜNCELLE: "1/3 Yükleniyor..."
-                status.innerText = `${i + 1}. dosya yükleniyor... (${i}/${totalFiles} tamamlandı)`;
-                
-                await uploadSingleFile(file);
-                
-                // Yükleme bitti, simülasyonu durdur
-                clearInterval(simulation.interval);
-                // Çubuğu o anki dosya için %100 yap
-                updateBar((i + 1) * 100, totalFiles);
-                
-            } catch (error) {
-                console.error("Yükleme hatası:", error);
-                status.innerText = "İnternet bağlantısında sorun olabilir, devam ediliyor...";
-            }
-        }
-        
-        status.innerText = "Tüm dosyalar başarıyla yüklendi! Teşekkür ederiz.";
-        progressBar.style.width = "100%";
-        progressBar.innerText = "%100";
-        
-        setTimeout(() => {
-            uploadBtn.disabled = false;
-            fileInput.value = '';
-            document.getElementById('fileName').innerText = "Fotoğraf Seç";
-            progressContainer.style.display = "none";
-            progressBar.style.width = "0%";
-            status.innerText = "";
-        }, 4000);
-    };
-
-    function uploadSingleFile(file) {
-        return new Promise((resolve, reject) => {
-            const reader = new FileReader();
-            reader.readAsDataURL(file);
-            reader.onload = async () => {
-                const base64 = reader.result.split(',')[1];
-                try {
-                    await fetch(SCRIPT_URL, {
-                        method: "POST",
-                        body: JSON.stringify({ base64: base64, fileName: file.name, mimeType: file.type })
-                    });
-                    resolve();
-                } catch (error) { reject(error); }
-            };
-        });
+    const before=j.offset;
+    try{
+      const data=await toBase64(j.file.slice(before,Math.min(j.file.size,before+chunkSize)));
+      const r=await rpc('uploadChunk',j.token,before,data);
+      const state=apply(j,r);
+      if(state==='done')return;
+      if(state==='expired'){if(++restarts>1)throw new Error('Yükleme oturumu tekrar sona erdi.');continue;}
+      if(j.offset<=before)throw new Error('Aktarım ilerlemedi.');
+      failures=0;
+    }catch(e){
+      if(!j.token)throw e;
+      if(++failures>5)throw e;
+      j.label='Bağlantı kontrol ediliyor ('+failures+'/5)...';render();
+      await wait(1000*Math.pow(2,failures-1));
+      const state=apply(j,await statusWithRetry(j));
+      if(state==='done')return;
+      if(state==='expired'&&++restarts>1)throw new Error('Yükleme oturumu tekrar sona erdi.');
+      if(j.offset>before)failures=0;
     }
-
-    function simulateProgressBar(fileIndex, totalFiles) {
-        let currentFilePercent = 0;
-        
-        const interval = setInterval(() => {
-            if (currentFilePercent < 85) {
-                currentFilePercent += Math.random() * 2; 
-                
-                const globalPercent = ((fileIndex * 100) + currentFilePercent) / totalFiles;
-                
-                progressBar.style.width = Math.min(Math.round(globalPercent), 99) + "%";
-                progressBar.innerText = "%" + Math.min(Math.round(globalPercent), 99);
-            }
-        }, 150);
-
-        return { interval: interval };
+  }
+}
+async function run(states){
+  if(busy||!ready)return;
+  if(!code.value.trim()){message('Lütfen etkinlik kodunu girin.',true);code.focus();return;}
+  busy=true;render();
+  try{
+    for(const j of jobs.filter(j=>states.includes(j.state))){
+      j.state='uploading';j.label='Yükleniyor...';render();message('Dosyalar aktarılıyor; sayfayı kapatmayın.');
+      try{await upload(j);}catch(e){j.state='failed';j.label='Yüklenemedi: '+e.message;render();}
     }
-    
-    function updateBar(completedPercentSum, totalFiles) {
-        const globalPercent = completedPercentSum / totalFiles;
-        progressBar.style.width = Math.round(globalPercent) + "%";
-        progressBar.innerText = "%" + Math.round(globalPercent);
-    }
+    const done=jobs.filter(j=>j.state==='done').length,failed=jobs.filter(j=>j.state==='failed').length,invalid=jobs.filter(j=>j.state==='invalid').length;
+    if(failed||invalid)message(done+' dosya doğrulandı; '+failed+' başarısız, '+invalid+' geçersiz. Başarısızları tekrar deneyebilirsiniz.',true);
+    else message(done+' dosya Drive üzerinde doğrulandı. Çok teşekkür ederiz!');
+  }finally{busy=false;render();}
+}
+send.addEventListener('click',()=>run(['pending']));retry.addEventListener('click',()=>run(['failed']));
+window.addEventListener('beforeunload',e=>{if(busy||jobs.some(j=>j.state==='failed')){e.preventDefault();e.returnValue='';}});
+(async()=>{
+  try{
+    const settings=await rpc('getSettings');
+    if(!settings.ready)throw new Error('Albüm henüz kurulmadı.');
+    chunkSize=settings.chunk;maxSize=settings.max;ready=true;
+    if(settings.gallery){$('gallery').href=settings.gallery;$('gallery').hidden=false;}
+    message('Fotoğraf ve videolarınızı seçebilirsiniz.');
+  }catch(e){message(e.message,true);}
+  render();
+})();
 </script>
-
 </body>
 </html>
-
